@@ -63,7 +63,7 @@ def setGoodParticlesMiniAOD(process, options):
         eleSusyID.addSusyIDs( process, options )
         options['ELECTRON_COLL']        = "slimmedElectronsWithUserData"
     
-    proc = "RECO"
+    proc = "PAT"#"RECO"
     if options['isMC']:
         proc = "PAT"
         ########################### common electron prob ############
