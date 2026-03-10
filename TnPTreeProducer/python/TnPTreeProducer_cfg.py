@@ -112,7 +112,8 @@ if varOptions.GT == "auto":
     if options['era'] == '2022postEE': options['GLOBALTAG'] = '130X_mcRun3_2022_realistic_postEE_v6'
     if options['era'] == '2023preBPIX': options['GLOBALTAG']  = '130X_mcRun3_2023_realistic_v14' 
     if options['era'] == '2023postBPIX': options['GLOBALTAG'] = '130X_mcRun3_2023_realistic_postBPix_v2'
-    if options['era'] == '2024': options['GLOBALTAG'] = '133X_mcRun3_2024_realistic_v10' # or '133X_mcRun3_2024_realistic_v8'
+    #if options['era'] == '2024': options['GLOBALTAG'] = '133X_mcRun3_2024_realistic_v10' # or '133X_mcRun3_2024_realistic_v8'
+    if options['era'] == '2024': options['GLOBALTAG'] = '150X_mcRun3_2024_realistic_v2' 
   else:
     if options['era'] == '2016':   options['GLOBALTAG'] = '94X_dataRun2_v10'
     if options['era'] == '2017':   options['GLOBALTAG'] = '94X_dataRun2_v11'
@@ -125,9 +126,9 @@ if varOptions.GT == "auto":
     if options['era'] == '2022': options['GLOBALTAG'] = '124X_dataRun3_v10'#'124X_dataRun3_Prompt_v10' #update GT for 2022 from PDMV
     if options['era'] == '2023': options['GLOBALTAG'] = '130X_dataRun3_Prompt_v4' #update GT for 2023 from PDMV
     # if options['era'] == '2024': options['GLOBALTAG'] = '140X_dataRun3_Prompt_v2'#?for B
-    if options['era'] == '2024': options['GLOBALTAG'] = '140X_dataRun3_v20' #140X_dataRun3_v20
+    #if options['era'] == '2024': options['GLOBALTAG'] = '140X_dataRun3_v20' #140X_dataRun3_v20
     
-    # if options['era'] == '2024': options['GLOBALTAG'] = '140X_dataRun3_Prompt_v2'
+    if options['era'] == '2024': options['GLOBALTAG'] = '140X_dataRun3_Prompt_v2'
 else:
   options['GLOBALTAG'] = varOptions.GT
 

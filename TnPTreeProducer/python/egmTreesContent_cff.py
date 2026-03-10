@@ -37,27 +37,27 @@ EleProbeVariablesToStore = cms.PSet(
     
     ## super cluster quantities
     el_sc_e          = cms.string("superCluster().energy"),
-    el_sc_rawE       = cms.string("superCluster().rawEnergy"),
-    el_sc_esE        = cms.string("superCluster().preshowerEnergy"),
+ #   el_sc_rawE       = cms.string("superCluster().rawEnergy"),
+ #   el_sc_esE        = cms.string("superCluster().preshowerEnergy"),
     el_sc_et         = cms.string("superCluster().energy*sin(superClusterPosition.theta)"),    
     el_sc_eta        = cms.string("-log(tan(superCluster.position.theta/2))"),
     el_sc_phi        = cms.string("superCluster.phi"),    
     el_sc_abseta     = cms.string("abs(-log(tan(superCluster.position.theta/2)))"),
     el_seed_e        = cms.string("superCluster.seed.energy"), 
     el_ecalEnergy    = cms.string("ecalEnergy()"),
-#    el_xseed_e       = cms.string("superCluster.seed.seed.energy"), 
+##    el_xseed_e       = cms.string("superCluster.seed.seed.energy"), 
 
     #id based
-#    el_dEtaSeeOut       = cms.string("deltaEtaSeedClusterTrackAtCalo"),
+##   el_dEtaSeeOut       = cms.string("deltaEtaSeedClusterTrackAtCalo"),
     el_dEtaIn        = cms.string("deltaEtaSuperClusterTrackAtVtx"),
     el_dPhiIn        = cms.string("deltaPhiSuperClusterTrackAtVtx"),
     el_dEtaSeed      = cms.string("deltaEtaSuperClusterTrackAtVtx+log(tan(superCluster.position.theta/2))-log(tan(superCluster.seed.position.theta/2))"),    
     el_phiW          = cms.string("superCluster().phiWidth"),
     el_etaW          = cms.string("superCluster().etaWidth"),
 
-    el_5x5_e1x5      = cms.string("full5x5_showerShape().e1x5"),
-    el_5x5_e2x5      = cms.string("full5x5_showerShape().e2x5Max"),
-    el_5x5_e5x5      = cms.string("full5x5_showerShape().e5x5"),
+#    el_5x5_e1x5      = cms.string("full5x5_showerShape().e1x5"),
+ #   el_5x5_e2x5      = cms.string("full5x5_showerShape().e2x5Max"),
+ #   el_5x5_e5x5      = cms.string("full5x5_showerShape().e5x5"),
     el_5x5_r9        = cms.string("full5x5_showerShape().r9"),
     el_5x5_sieie     = cms.string("full5x5_showerShape().sigmaIetaIeta"),    
     el_5x5_sieip     = cms.string("full5x5_showerShape().sigmaIetaIphi"),    
@@ -71,17 +71,17 @@ EleProbeVariablesToStore = cms.PSet(
     el_5x5_hoe          = cms.string("full5x5_hcalOverEcal()"),
 
     el_hoe                  = cms.string("hadronicOverEm()"),
-    el_hoe_depth1           = cms.string("hcalOverEcal(1)"),
-    el_hoe_depth2           = cms.string("hcalOverEcal(2)"),
-    el_hoe_depth3           = cms.string("hcalOverEcal(3)"),
-    el_hoe_depth4           = cms.string("hcalOverEcal(4)"),
-    el_hoe_depth5           = cms.string("hcalOverEcal(5)"),
-    el_hoe_depth6           = cms.string("hcalOverEcal(6)"),
-    el_hoe_depth7           = cms.string("hcalOverEcal(7)"),
-    el_hoe_depth8           = cms.string("hcalOverEcal(8)"),
-    el_hoe_bc               = cms.string("hcalOverEcalBc"),
-    el_eoverp_wES           = cms.string("(superCluster().rawEnergy+superCluster().preshowerEnergy)/gsfTrack().pMode()"),
-    el_1overEminus1overP    = cms.string("abs(1-eSuperClusterOverP())/ecalEnergy()"),
+ #   el_hoe_depth1           = cms.string("hcalOverEcal(1)"),
+ #   el_hoe_depth2           = cms.string("hcalOverEcal(2)"),
+ #   el_hoe_depth3           = cms.string("hcalOverEcal(3)"),
+  #  el_hoe_depth4           = cms.string("hcalOverEcal(4)"),
+  #  el_hoe_depth5           = cms.string("hcalOverEcal(5)"),
+  #  el_hoe_depth6           = cms.string("hcalOverEcal(6)"),
+ #   el_hoe_depth7           = cms.string("hcalOverEcal(7)"),
+ #   el_hoe_depth8           = cms.string("hcalOverEcal(8)"),
+#    el_hoe_bc               = cms.string("hcalOverEcalBc"),
+ #   el_eoverp_wES           = cms.string("(superCluster().rawEnergy+superCluster().preshowerEnergy)/gsfTrack().pMode()"),
+ #   el_1overEminus1overP    = cms.string("abs(1-eSuperClusterOverP())/ecalEnergy()"),
 
     # mva id
 
@@ -112,8 +112,16 @@ EleProbeVariablesToStore = cms.PSet(
     el_miniPFRelIso_chg = cms.InputTag("eleVarHelper:miniIsoChg"),
     el_miniPFRelIso_all = cms.InputTag("eleVarHelper:miniIsoAll"),
     el_pfRelIso03_chg = cms.InputTag("eleVarHelper:pfIsoChg"),
+
     el_pfRelIso03_all = cms.InputTag("eleVarHelper:pfIsoAll"),
     el_pfRelIso04_all = cms.InputTag("eleVarHelper:pfIsoAll04"),
+
+    el_hltleg1_dR = cms.InputTag("hltLeg1DR:hltLeg1DR"),
+    el_hltleg2_dR = cms.InputTag("hltLeg2DR:hltLeg2DR"),
+    el_hltsingle_dR = cms.InputTag("hltSingleDR:hltSingleDR"),
+    el_Hlt_leg1_dR = cms.InputTag("HltDoubleLegDR:HltLeg1DR"),
+    el_Hlt_leg2_dR = cms.InputTag("HltDoubleLegDR:HltLeg2DR"),
+    # el_Hlt_single_dR = cms.InputTag("Hlt_SingleDR:Hlt_SingleDR"),
 #########################################################################
     #added for VHbbEIso
     el_sumPUPt       = cms.string("pfIsolationVariables().sumPUPt"),

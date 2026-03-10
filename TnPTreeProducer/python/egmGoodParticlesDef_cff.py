@@ -62,7 +62,8 @@ def setGoodParticlesMiniAOD(process, options):
         import EgammaAnalysis.TnPTreeProducer.electronsExtrasSUSY_cff  as eleSusyID
         eleSusyID.addSusyIDs( process, options )
         options['ELECTRON_COLL']        = "slimmedElectronsWithUserData"
-    proc = "PAT"# PAT!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!  only your using /EGamma0/Run2024F-MINIv6NANOv15-v1/MINIAOD
+    
+    proc = "RECO"
     if options['isMC']:
         proc = "PAT"
         ########################### common electron prob ############
@@ -78,7 +79,114 @@ def setGoodParticlesMiniAOD(process, options):
                                           rho_MiniIso     = cms.InputTag("fixedGridRhoFastjetAll"),
                                           rho_PFIso       = cms.InputTag("fixedGridRhoFastjetAll"),
                                           )
+    # 双电子trigger leg1
+    process.hltLeg1DR = cms.EDProducer("PatElectronHLTDRHelper",
+        probes = cms.InputTag(options['ELECTRON_COLL']),  # 输入电子集合
+        triggerBits = cms.InputTag("TriggerResults", "", "HLT"),  # TriggerResults标签
+        triggerObjects = cms.InputTag("slimmedPatTrigger"),  # pat::TriggerObjectStandAlone集合
+        filterLabel = cms.string("hltEle23Ele12CaloIdLTrackIdLIsoVLTrackIsoLeg1Filter"),  # 要匹配的filter名称
+        outputDRName = cms.untracked.string("hltLeg1DR"),  # 输出ΔR的ValueMap名称
+        dR = cms.double(9),  # ΔR匹配阈值
+        useSuperCluster = cms.untracked.bool(False),  # 使用superCluster位置
+        debug = cms.untracked.bool(False)  # 是否输出调试信息
+    )
 
+    # 双电子trigger leg2
+    process.hltLeg2DR = cms.EDProducer("PatElectronHLTDRHelper",
+        probes = cms.InputTag(options['ELECTRON_COLL']),
+        triggerBits = cms.InputTag("TriggerResults", "", "HLT"),
+        triggerObjects = cms.InputTag("slimmedPatTrigger"),
+        filterLabel = cms.string("hltEle23Ele12CaloIdLTrackIdLIsoVLTrackIsoLeg2Filter"),  # leg2 filter
+        outputDRName = cms.untracked.string("hltLeg2DR"),
+        dR = cms.double(9),
+        useSuperCluster = cms.untracked.bool(False),
+        debug = cms.untracked.bool(False)
+    )
+
+    # 单电子trigger
+    process.hltSingleDR = cms.EDProducer("PatElectronHLTDRHelper",
+        probes = cms.InputTag(options['ELECTRON_COLL']),
+        triggerBits = cms.InputTag("TriggerResults", "", "HLT"),
+        triggerObjects = cms.InputTag("slimmedPatTrigger"),
+        filterLabel = cms.string("hltEle30WPTightGsfTrackIsoFilter"),  # 单电子filter
+        outputDRName = cms.untracked.string("hltSingleDR"),
+        dR = cms.double(9),
+        useSuperCluster = cms.untracked.bool(False),
+        debug = cms.untracked.bool(False)
+    )
+
+    
+    # 双电子trigger路径 - 同时输出leg1和leg2的ΔR
+    process.HltDoubleLegDR = cms.EDProducer("PatElectronHLTPathDRHelper",
+        probes = cms.InputTag(options['ELECTRON_COLL']),  # 输入电子集合
+        triggerBits = cms.InputTag("TriggerResults", "", "HLT"),  # TriggerResults标签
+        triggerObjects = cms.InputTag("slimmedPatTrigger"),  # pat::TriggerObjectStandAlone集合
+        hltPath = cms.string("HLT_Ele23_Ele12_CaloIdL_TrackIdL_IsoVL_v*"),  # HLT路径名称（注意不是filterLabel）
+        outputDRNameLeg1 = cms.untracked.string("HltLeg1DR"),  # leg1的ΔR输出名称
+        outputDRNameLeg2 = cms.untracked.string("HltLeg2DR"),  # leg2的ΔR输出名称
+        dR = cms.double(9),  # ΔR匹配阈值
+        useSuperCluster = cms.untracked.bool(False),  # 使用superCluster位置
+        debug = cms.untracked.bool(False)  # 是否输出调试信息
+    )
+
+    # 单电子trigger路径（注意：这个路径只有一个leg，但模块设计用于双leg，不建议使用）
+
+    # process.hltLeg1DR = cms.EDProducer("PatElectronHLTDRHelper",
+    #     probes = cms.InputTag(options['ELECTRON_COLL']),
+    #     triggerBits = cms.InputTag("TriggerResults", "", "HLT"),
+    #     triggerObjects = cms.InputTag("slimmedPatTrigger"),
+    #     filterLabel = cms.string("hltEle23Ele12CaloIdLTrackIdLIsoVLTrackIsoLeg1Filter"),
+    #     outputDRName = cms.untracked.string("hltLeg1DR"),
+    #     dR = cms.double(9),  # 匹配阈值
+    #     useSuperCluster = cms.untracked.bool(True)  # 使用superCluster位置
+    # )
+    # process.hltLeg2DR = cms.EDProducer("PatElectronHLTDRHelper",
+    #     probes = cms.InputTag(options['ELECTRON_COLL']),
+    #     triggerBits = cms.InputTag("TriggerResults", "", "HLT"),
+    #     triggerObjects = cms.InputTag("slimmedPatTrigger"),
+    #     filterLabel = cms.string("hltEle23Ele12CaloIdLTrackIdLIsoVLTrackIsoLeg2Filter"),
+    #     outputDRName = cms.untracked.string("hltLeg2DR"),
+    #     dR = cms.double(9),  # 匹配阈值
+    #     useSuperCluster = cms.untracked.bool(True)  # 使用superCluster位置
+    # )
+    # process.hltSingleDR = cms.EDProducer("PatElectronHLTDRHelper",
+    #     probes = cms.InputTag(options['ELECTRON_COLL']),
+    #     triggerBits = cms.InputTag("TriggerResults", "", "HLT"),
+    #     triggerObjects = cms.InputTag("slimmedPatTrigger"),
+    #     filterLabel = cms.string("hltEle30WPTightGsfTrackIsoFilter"),
+    #     outputDRName = cms.untracked.string("hltSingleDR"),
+    #     dR = cms.double(9),  # 匹配阈值
+    #     useSuperCluster = cms.untracked.bool(True)  # 使用superCluster位置
+    # )
+    # process.Hlt_Leg1DR = cms.EDProducer("PatElectronHLTPathDRHelper",
+    #     probes = cms.InputTag(options['ELECTRON_COLL']),
+    #     triggerBits = cms.InputTag("TriggerResults", "", "HLT"),
+    #     triggerObjects = cms.InputTag("slimmedPatTrigger"),
+    #     filterLabel = cms.string("hltEle23Ele12CaloIdLTrackIdLIsoVLTrackIsoLeg1Filter"),
+    #     outputDRName = cms.untracked.string("Hlt_Leg1DR"),
+    #     dR = cms.double(9),  # 匹配阈值
+    #     useSuperCluster = cms.untracked.bool(True)  # 使用superCluster位置
+    # )
+    # process.Hlt_Leg2DR = cms.EDProducer("PatElectronHLTPathDRHelper",
+    #     probes = cms.InputTag(options['ELECTRON_COLL']),
+    #     triggerBits = cms.InputTag("TriggerResults", "", "HLT"),
+    #     triggerObjects = cms.InputTag("slimmedPatTrigger"),
+    #     filterLabel = cms.string("hltEle23Ele12CaloIdLTrackIdLIsoVLTrackIsoLeg2Filter"),
+    #     outputDRName = cms.untracked.string("Hlt_Leg2DR"),
+    #     dR = cms.double(9),  # 匹配阈值
+    #     useSuperCluster = cms.untracked.bool(True)  # 使用superCluster位置
+    # )
+    # process.Hlt_SingleDR = cms.EDProducer("PatElectronHLTPathDRHelper",
+    #     probes = cms.InputTag(options['ELECTRON_COLL']),
+    #     triggerBits = cms.InputTag("TriggerResults", "", "HLT"),
+    #     triggerObjects = cms.InputTag("slimmedPatTrigger"),
+    #     filterLabel = cms.string("hltEle30WPTightGsfTrackIsoFilter"),
+    #     outputDRName = cms.untracked.string("Hlt_SingleDR"),
+    #     dR = cms.double(9),  # 匹配阈值
+    #     useSuperCluster = cms.untracked.bool(True)  # 使用superCluster位置
+    # )
+
+    # 如果需要，可以将这些 ValueMap 附加到 electron 集合上（例如通过 ParticleCollectionMerger）
     ####################  Electron collection
     process.goodElectrons = cms.EDFilter("PATElectronRefSelector",
                                          src = cms.InputTag( options['ELECTRON_COLL'] ),
@@ -194,7 +302,7 @@ def setGoodParticlesAOD(process, options):
     process.recoEcalCandidateHelper = cms.EDProducer("RecoEcalCandidateVariableHelper",
                                                      probes = cms.InputTag("superClusterCands"),
                                                      countTracks = cms.bool( False ),
-                                                     trkIsoPtMin = cms.double( 0.5 ),
+                                                     trkIsoPtMin = cms.double( 9 ),
                                                      trkIsoStripEndcap = cms.double( 0.03 ),
                                                      trackProducer = cms.InputTag( "generalTracks" ),
                                                      trkIsoStripBarrel = cms.double( 0.03 ),
