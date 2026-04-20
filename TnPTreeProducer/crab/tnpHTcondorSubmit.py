@@ -33,8 +33,8 @@ should_transfer_files = YES
 when_to_transfer_output = ON_EXIT
 +JobFlavour = "workday"
 request_cpus = 1
-request_memory = 2000
-request_disk = 2000
+request_memory = 1.75GB
+request_disk = 0.5GB
 queue
 '''
 
@@ -136,14 +136,14 @@ def submit_htcondor(requestName, sample, era, extraParam=[]):
     # Create job script
     job_script = f'''#!/bin/bash
 
-cd {cmssw_base}
+cd {cmssw_base}/src
 eval `scramv1 runtime -sh`
-cd -
+# cd -
 export X509_USER_PROXY=/eos/user/h/haozhong/my_x509_user_proxy
 # 获取参数
 INPUT_FILES=$1
 OUTPUT_FILE=$2
-
+rm -rf $OUTPUT_FILE
 # 调试信息
 echo "Starting job at: $(date)"
 echo "Input files: $INPUT_FILES"
@@ -160,8 +160,9 @@ cmsRun {cmssw_base}/src/EgammaAnalysis/TnPTreeProducer/python/TnPTreeProducer_cf
     os.system(f'chmod +x {job_script_path}')
     
     # Submit jobs - one per file for MC, grouped for data
-    jobs_per_submission = 16 if isMC else 32  # Group data files############################################
-    
+   # jobs_per_submission = 4 if isMC else 2  # Group data files############################################
+    # jobs_per_submission = 16 if isMC else 8
+    jobs_per_submission = 6 if isMC else 4
     condor_submit_file = f'{config_dir}/condor_submit.sub'
     
     with open(condor_submit_file, 'w') as f:
@@ -177,8 +178,12 @@ cmsRun {cmssw_base}/src/EgammaAnalysis/TnPTreeProducer/python/TnPTreeProducer_cf
         f.write('+JobFlavour = "testmatch"\n')
         # f.write('+AccountingGroup = "group_u_CMST3.all"\n')#do not need it
         f.write('request_cpus = 1\n')
-        f.write('request_memory = 2.3GB\n')#1.5 is ok
-        f.write('request_disk = 0.5GB\n')#0.05 is ok but too small
+        f.write('request_memory = 2.0GB\n')#1.5 is ok
+        f.write('request_disk = 0.35GB\n')#0.05 is ok but too small
+       # f.write('MY.WantOS = "el8"\n')
+        # f.write('on_exit_remove   = (ExitBySignal == False) && (ExitCode == 0)\n')
+        # f.write('max_retries      = 3\n')
+        # f.write('requirements     = (Machine =!= split(LastRemoteHost, "@")[1])\n')
         f.write('queue outputfile,inputfile from job_list.txt\n')
     
     # Create job list
@@ -278,10 +283,21 @@ if __name__ == "__main__":
         # submitWrapper(f'DY_NLO_{eraPost}', '/DYto2L-2Jets_MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/Run3Summer22EEMiniAODv4-130X_mcRun3_2022_realistic_postEE_v6-v5/MINIAODSIM', eraPost)
         # # submitWrapper(f'DY_NLO_{eraPost}', '/DYto2L-2Jets_MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/Run3Summer22EEMiniAODv4-130X_mcRun3_2022_realistic_postEE_v6-v2/MINIAODSIM', eraPost)
 
-        # era = '2023'
-        # eraPre = '2023preBPIX'
-        # eraPost = '2023postBPIX'
+        era = '2023'
+        eraPre = '2023preBPIX'
+        eraPost = '2023postBPIX'
+        submitWrapper('EGamma0_Run2023Dv1_formatching', '/EGamma0/Run2023D-PromptReco-v1/MINIAOD', era)
+        submitWrapper('EGamma0_Run2023Dv2_formatching', '/EGamma0/Run2023D-PromptReco-v2/MINIAOD', era)
+        submitWrapper('EGamma1_Run2023Dv1_formatching', '/EGamma1/Run2023D-PromptReco-v1/MINIAOD', era)
+        submitWrapper('EGamma1_Run2023Dv2_formatching', '/EGamma1/Run2023D-PromptReco-v2/MINIAOD', era)
         
+        # MC samples
+        # submitWrapper(f'DY_LO_{eraPre}', '/DYto2L-4Jets_MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/Run3Summer23MiniAODv4-130X_mcRun3_2023_realistic_v14-v1/MINIAODSIM', eraPre)
+        ########using
+        #submitWrapper(f'DY_LO_{eraPre}', '/DYto2L-4Jets_MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/Run3Summer23MiniAODv4-130X_mcRun3_2023_realistic_v14-v2/MINIAODSIM', eraPre)
+        submitWrapper(f'DY_LO_{eraPost}_formatching', '/DYto2L-4Jets_MLL-50_TuneCP5_13p6TeV_madgraphMLM-pythia8/Run3Summer23BPixMiniAODv4-130X_mcRun3_2023_realistic_postBPix_v2-v4/MINIAODSIM', eraPost)
+       # submitWrapper(f'DY_NLO_{eraPre}', '/DYto2L-2Jets_MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/Run3Summer23MiniAODv4-130X_mcRun3_2023_realistic_v14-v2/MINIAODSIM', eraPre)
+        submitWrapper(f'DY_NLO_{eraPost}_formatching', '/DYto2L-2Jets_MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/Run3Summer23BPixMiniAODv4-130X_mcRun3_2023_realistic_postBPix_v2-v4/MINIAODSIM', eraPost)
         # # # Data samples
         # # submitWrapper('EGamma0_Run2023Cv1', '/EGamma0/Run2023C-PromptReco-v1/MINIAOD', era)
         # # submitWrapper('EGamma0_Run2023Cv2', '/EGamma0/Run2023C-PromptReco-v2/MINIAOD', era)
@@ -307,6 +323,34 @@ if __name__ == "__main__":
         # # submitWrapper(f'DY_NLO_{eraPost}', '/DYto2L-2Jets_MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/Run3Summer23BPixMiniAODv4-130X_mcRun3_2023_realistic_postBPix_v2-v3/MINIAODSIM', eraPost)
 
         era = '2024'
+        # submitWrapper('EGamma0_Formatch_Run2024B', '/EGamma0/Run2024B-PromptReco-v1/MINIAOD', era)
+        # submitWrapper('EGamma1_Formatch_Run2024B', '/EGamma1/Run2024B-PromptReco-v1/MINIAOD', era)
+# 4 2 
+      #  submitWrapper('EGamma0_Formatch_Run2024C', '/EGamma0/Run2024C-MINIv6NANOv15-v1/MINIAOD', era)
+      #  submitWrapper('EGamma1_Formatch_Run2024C', '/EGamma1/Run2024C-MINIv6NANOv15-v1/MINIAOD', era)
+
+      #  submitWrapper('EGamma0_Formatch_Run2024D', '/EGamma0/Run2024D-MINIv6NANOv15-v1/MINIAOD', era)
+# 16 8       
+     #   submitWrapper('EGamma1_Formatch_Run2024D', '/EGamma1/Run2024D-MINIv6NANOv15-v1/MINIAOD', era)
+
+      #  submitWrapper('EGamma0_Formatch_Run2024E', '/EGamma0/Run2024E-MINIv6NANOv15-v1/MINIAOD', era)
+# 6 4   
+        submitWrapper('EGamma1_Formatch_Run2024E', '/EGamma1/Run2024E-MINIv6NANOv15-v1/MINIAOD', era)
+
+        submitWrapper('EGamma0_Formatch_Run2024F', '/EGamma0/Run2024F-MINIv6NANOv15-v1/MINIAOD', era)
+        submitWrapper('EGamma1_Formatch_Run2024F', '/EGamma1/Run2024F-MINIv6NANOv15-v1/MINIAOD', era)
+
+        submitWrapper('EGamma0_Formatch_Run2024G', '/EGamma0/Run2024G-MINIv6NANOv15-v2/MINIAOD', era)
+        submitWrapper('EGamma1_Formatch_Run2024G', '/EGamma1/Run2024G-MINIv6NANOv15-v2/MINIAOD', era)
+
+        submitWrapper('EGamma0_Formatch_Run2024H', '/EGamma0/Run2024H-MINIv6NANOv15-v2/MINIAOD', era)
+        submitWrapper('EGamma1_Formatch_Run2024H', '/EGamma1/Run2024H-MINIv6NANOv15-v1/MINIAOD', era)
+
+        submitWrapper('EGamma0_Formatch_Run2024I', '/EGamma0/Run2024I-MINIv6NANOv15_v2-v1/MINIAOD', era)
+        submitWrapper('EGamma1_Formatch_Run2024I_v1', '/EGamma1/Run2024I-MINIv6NANOv15-v1/MINIAOD', era)
+        
+        submitWrapper('EGamma0_Formatch_Run2024I_v1', '/EGamma0/Run2024I-MINIv6NANOv15-v1/MINIAOD', era)
+        submitWrapper('EGamma1_Formatch_Run2024I', '/EGamma1/Run2024I-MINIv6NANOv15_v2-v1/MINIAOD', era)
         # submitWrapper('EGamma0_Run2024B', '/EGamma0/Run2024B-PromptReco-v1/MINIAOD', era)
         # submitWrapper('EGamma1_Run2024B', '/EGamma1/Run2024B-PromptReco-v1/MINIAOD', era)
         # submitWrapper('EGamma0_Run2024C', '/EGamma0/Run2024C-MINIv6NANOv15-v1/MINIAOD', era)

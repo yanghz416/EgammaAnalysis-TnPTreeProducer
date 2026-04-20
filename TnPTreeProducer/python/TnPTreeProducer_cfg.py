@@ -207,11 +207,11 @@ else:#Run-3
   options['HLTFILTERSTOMEASURE'].update({"passHltEle30WPTightGsf" : cms.vstring("hltEle30WPTightGsfTrackIsoFilter")}) 
   options['HLTFILTERSTOMEASURE'].update(ele30_allFilters) 
   options['HLTFILTERSTOMEASURE'].update(ele32_allFilters) 
-  options['HLTFILTERSTOMEASURE'].update(ele115_allFilters)
-  options['HLTFILTERSTOMEASURE'].update(ele135_allFilters)
+ # options['HLTFILTERSTOMEASURE'].update(ele115_allFilters)
+#  options['HLTFILTERSTOMEASURE'].update(ele135_allFilters)
   options['HLTFILTERSTOMEASURE'].update(ele23ele12_allFilters)
-  options['HLTFILTERSTOMEASURE'].update(doubleEle33_leg1_allFilters)
-  options['HLTFILTERSTOMEASURE'].update(doubleEle33_leg2_allFilters)
+#  options['HLTFILTERSTOMEASURE'].update(doubleEle33_leg1_allFilters)
+ # options['HLTFILTERSTOMEASURE'].update(doubleEle33_leg2_allFilters)
 
 
 # Apply L1 matching (using L1Threshold) when flag contains "L1match" in name
@@ -298,7 +298,7 @@ if not options['useAOD']:
 process.options   = cms.untracked.PSet( wantSummary = cms.untracked.bool(False) )
 
 process.MessageLogger.cerr.threshold = ''
-process.MessageLogger.cerr.FwkReport.reportEvery = 10000
+process.MessageLogger.cerr.FwkReport.reportEvery = 20000
 
 process.source = cms.Source("PoolSource", fileNames = options['INPUT_FILE_NAME'])
 

@@ -62,8 +62,10 @@ def setGoodParticlesMiniAOD(process, options):
         import EgammaAnalysis.TnPTreeProducer.electronsExtrasSUSY_cff  as eleSusyID
         eleSusyID.addSusyIDs( process, options )
         options['ELECTRON_COLL']        = "slimmedElectronsWithUserData"
-    
-    proc = "PAT"#"RECO"
+
+    proc = "RECO"
+    if options['era'] == '2024':
+        proc = "PAT" # "RECO""PAT"
     if options['isMC']:
         proc = "PAT"
         ########################### common electron prob ############
@@ -116,18 +118,18 @@ def setGoodParticlesMiniAOD(process, options):
     )
 
     
-    # 双电子trigger路径 - 同时输出leg1和leg2的ΔR
-    process.HltDoubleLegDR = cms.EDProducer("PatElectronHLTPathDRHelper",
-        probes = cms.InputTag(options['ELECTRON_COLL']),  # 输入电子集合
-        triggerBits = cms.InputTag("TriggerResults", "", "HLT"),  # TriggerResults标签
-        triggerObjects = cms.InputTag("slimmedPatTrigger"),  # pat::TriggerObjectStandAlone集合
-        hltPath = cms.string("HLT_Ele23_Ele12_CaloIdL_TrackIdL_IsoVL_v*"),  # HLT路径名称（注意不是filterLabel）
-        outputDRNameLeg1 = cms.untracked.string("HltLeg1DR"),  # leg1的ΔR输出名称
-        outputDRNameLeg2 = cms.untracked.string("HltLeg2DR"),  # leg2的ΔR输出名称
-        dR = cms.double(9),  # ΔR匹配阈值
-        useSuperCluster = cms.untracked.bool(False),  # 使用superCluster位置
-        debug = cms.untracked.bool(False)  # 是否输出调试信息
-    )
+    # # 双电子trigger路径 - 同时输出leg1和leg2的ΔR
+    # process.HltDoubleLegDR = cms.EDProducer("PatElectronHLTPathDRHelper",
+    #     probes = cms.InputTag(options['ELECTRON_COLL']),  # 输入电子集合
+    #     triggerBits = cms.InputTag("TriggerResults", "", "HLT"),  # TriggerResults标签
+    #     triggerObjects = cms.InputTag("slimmedPatTrigger"),  # pat::TriggerObjectStandAlone集合
+    #     hltPath = cms.string("HLT_Ele23_Ele12_CaloIdL_TrackIdL_IsoVL_v*"),  # HLT路径名称（注意不是filterLabel）
+    #     outputDRNameLeg1 = cms.untracked.string("HltLeg1DR"),  # leg1的ΔR输出名称
+    #     outputDRNameLeg2 = cms.untracked.string("HltLeg2DR"),  # leg2的ΔR输出名称
+    #     dR = cms.double(9),  # ΔR匹配阈值
+    #     useSuperCluster = cms.untracked.bool(False),  # 使用superCluster位置
+    #     debug = cms.untracked.bool(False)  # 是否输出调试信息
+    # )
 
     # 单电子trigger路径（注意：这个路径只有一个leg，但模块设计用于双leg，不建议使用）
 

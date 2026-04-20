@@ -58,11 +58,11 @@ EleProbeVariablesToStore = cms.PSet(
 #    el_5x5_e1x5      = cms.string("full5x5_showerShape().e1x5"),
  #   el_5x5_e2x5      = cms.string("full5x5_showerShape().e2x5Max"),
  #   el_5x5_e5x5      = cms.string("full5x5_showerShape().e5x5"),
-    el_5x5_r9        = cms.string("full5x5_showerShape().r9"),
-    el_5x5_sieie     = cms.string("full5x5_showerShape().sigmaIetaIeta"),    
-    el_5x5_sieip     = cms.string("full5x5_showerShape().sigmaIetaIphi"),    
-    el_e1x5          = cms.string("showerShape().e1x5"),
-    el_e2x5          = cms.string("showerShape().e2x5Max"),
+ #   el_5x5_r9        = cms.string("full5x5_showerShape().r9"),
+ #   el_5x5_sieie     = cms.string("full5x5_showerShape().sigmaIetaIeta"),    
+ #   el_5x5_sieip     = cms.string("full5x5_showerShape().sigmaIetaIphi"),    
+ #   el_e1x5          = cms.string("showerShape().e1x5"),
+ #   el_e2x5          = cms.string("showerShape().e2x5Max"),
     el_e5x5          = cms.string("showerShape().e5x5"),
     el_r9            = cms.string("showerShape().r9"),
     el_sieie         = cms.string("showerShape().sigmaIetaIeta"),
@@ -85,12 +85,12 @@ EleProbeVariablesToStore = cms.PSet(
 
     # mva id
 
-    el_nonTrigMVA80X = cms.InputTag("electronMVAValueMapProducer:ElectronMVAEstimatorRun2Spring16GeneralPurposeV1Values"),
-    el_hzzMVA80X     = cms.InputTag("electronMVAValueMapProducer:ElectronMVAEstimatorRun2Spring16HZZV1Values"),
-    el_noIsoMVA94X     = cms.InputTag("electronMVAValueMapProducer:ElectronMVAEstimatorRun2Fall17NoIsoV1Values"),
-    el_IsoMVA94X     = cms.InputTag("electronMVAValueMapProducer:ElectronMVAEstimatorRun2Fall17IsoV1RawValues"),
-    el_noIsoMVA94XV2     = cms.InputTag("electronMVAValueMapProducer:ElectronMVAEstimatorRun2Fall17NoIsoV2RawValues"),
-    el_IsoMVA94XV2     = cms.InputTag("electronMVAValueMapProducer:ElectronMVAEstimatorRun2Fall17IsoV2RawValues"),
+  #  el_nonTrigMVA80X = cms.InputTag("electronMVAValueMapProducer:ElectronMVAEstimatorRun2Spring16GeneralPurposeV1Values"),
+   # el_hzzMVA80X     = cms.InputTag("electronMVAValueMapProducer:ElectronMVAEstimatorRun2Spring16HZZV1Values"),
+   # el_noIsoMVA94X     = cms.InputTag("electronMVAValueMapProducer:ElectronMVAEstimatorRun2Fall17NoIsoV1Values"),
+   # el_IsoMVA94X     = cms.InputTag("electronMVAValueMapProducer:ElectronMVAEstimatorRun2Fall17IsoV1RawValues"),
+   # el_noIsoMVA94XV2     = cms.InputTag("electronMVAValueMapProducer:ElectronMVAEstimatorRun2Fall17NoIsoV2RawValues"),
+  #  el_IsoMVA94XV2     = cms.InputTag("electronMVAValueMapProducer:ElectronMVAEstimatorRun2Fall17IsoV2RawValues"),
 
      
     #isolation
@@ -119,8 +119,8 @@ EleProbeVariablesToStore = cms.PSet(
     el_hltleg1_dR = cms.InputTag("hltLeg1DR:hltLeg1DR"),
     el_hltleg2_dR = cms.InputTag("hltLeg2DR:hltLeg2DR"),
     el_hltsingle_dR = cms.InputTag("hltSingleDR:hltSingleDR"),
-    el_Hlt_leg1_dR = cms.InputTag("HltDoubleLegDR:HltLeg1DR"),
-    el_Hlt_leg2_dR = cms.InputTag("HltDoubleLegDR:HltLeg2DR"),
+    # el_Hlt_leg1_dR = cms.InputTag("HltDoubleLegDR:HltLeg1DR"),#没必要，只需要hltfilter的结果。
+    # el_Hlt_leg2_dR = cms.InputTag("HltDoubleLegDR:HltLeg2DR"),
     # el_Hlt_single_dR = cms.InputTag("Hlt_SingleDR:Hlt_SingleDR"),
 #########################################################################
     #added for VHbbEIso
@@ -153,7 +153,7 @@ EleProbeVariablesToStore = cms.PSet(
     # Track cluster matching
     el_ep             = cms.string("eSuperClusterOverP()"),
     el_eelepout       = cms.string("eEleClusterOverPout()"),
-    el_IoEmIop        = cms.InputTag("eleVarHelper:ioemiop"),
+   # el_IoEmIop        = cms.InputTag("eleVarHelper:ioemiop"),
     el_seedGain       = cms.InputTag("eleVarHelper:seedGain"),
     #csev
 

@@ -72,47 +72,47 @@ void MiniAODTriggerCandProducer<reco::GsfElectron, trigger::TriggerObject>::prod
 
     //    std::cout << "REF:" << ref->eta() << " " << ref->phi() << " " << ref->et() << std::endl;
     if (filterNames_.size() > 0) {
-      unsigned int moduleFilterIndex = 9999;
-      if (filterNames_[0] != "") {
-	//std::cout << "DIVERSO DA 0" << std::endl;
-	for (int i=0;i<trEv->sizeFilters(); i++) {
-	  if (trEv->filterLabel(i) == filterNames_[0]) {
-	    moduleFilterIndex = i;
-	    //std::cout << "myIndex:" << i << std::endl;
-	    break;
-	  }
-	}
-	//unsigned int moduleFilterIndex = trEv->filterIndex(filterNames_[0]);
-	//std::cout << "Filter: " << filterNames_[0] << std::endl;//" " << moduleFilterIndex << " " << trEv->sizeFilters() << std::endl;
-	
-	if (moduleFilterIndex+1 > trEv->sizeFilters()) 
-	  saveObj = false;
-	else {
-	  const trigger::Keys &keys = trEv->filterKeys( moduleFilterIndex );
-	  saveObj = onlineOfflineMatchingRECO(ref, &triggerObjects, &keys, dRMatch_);
-	}
-      }
-      for (size_t f=1; f<filterNames_.size(); f++) {
-      	if (filterNames_[f] != "") {
-      	  unsigned int moduleFilterIndex = trEv->filterIndex(filterNames_[f]);
-	  for (int i=0;i<trEv->sizeFilters(); i++) {
-	    if (trEv->filterLabel(i) == filterNames_[f]) {
-	      moduleFilterIndex = i;
-	      break;
-	    }//if (trEv->filterLabel(i) == filterNames_[f])
-	  }//for (int i=0;i<trEv->sizeFilters(); i++)
+                unsigned int moduleFilterIndex = 9999;
+                if (filterNames_[0] != "") {
+            //std::cout << "DIVERSO DA 0" << std::endl;
+            for (int i=0;i<trEv->sizeFilters(); i++) {
+              if (trEv->filterLabel(i) == filterNames_[0]) {
+                moduleFilterIndex = i;
+                //std::cout << "myIndex:" << i << std::endl;
+                break;
+              }
+            }
+            //unsigned int moduleFilterIndex = trEv->filterIndex(filterNames_[0]);
+            //std::cout << "Filter: " << filterNames_[0] << std::endl;//" " << moduleFilterIndex << " " << trEv->sizeFilters() << std::endl;
+            
+            if (moduleFilterIndex+1 > trEv->sizeFilters()) 
+              saveObj = false;
+            else {
+              const trigger::Keys &keys = trEv->filterKeys( moduleFilterIndex );
+              saveObj = onlineOfflineMatchingRECO(ref, &triggerObjects, &keys, dRMatch_);
+            }
+                }
+                for (size_t f=1; f<filterNames_.size(); f++) {
+                  if (filterNames_[f] != "") {
+                    unsigned int moduleFilterIndex = trEv->filterIndex(filterNames_[f]);
+              for (int i=0;i<trEv->sizeFilters(); i++) {
+                if (trEv->filterLabel(i) == filterNames_[f]) {
+                  moduleFilterIndex = i;
+                  break;
+                }//if (trEv->filterLabel(i) == filterNames_[f])
+              }//for (int i=0;i<trEv->sizeFilters(); i++)
 
-      	  if (moduleFilterIndex+1 > trEv->sizeFilters()) 
-      	    saveObj = false;
-      	  else {
-      	    const trigger::Keys &keys = trEv->filterKeys( moduleFilterIndex );
-      	    if (isAND_)
-      	      saveObj = (saveObj && onlineOfflineMatchingRECO(ref, &triggerObjects, &keys, dRMatch_));
-      	    else		   
-      	      saveObj = (saveObj || onlineOfflineMatchingRECO(ref, &triggerObjects, &keys, dRMatch_));
-      	  } 
-      	}
-      }
+                    if (moduleFilterIndex+1 > trEv->sizeFilters()) 
+                      saveObj = false;
+                    else {
+                      const trigger::Keys &keys = trEv->filterKeys( moduleFilterIndex );
+                      if (isAND_)
+                        saveObj = (saveObj && onlineOfflineMatchingRECO(ref, &triggerObjects, &keys, dRMatch_));
+                      else		   
+                        saveObj = (saveObj || onlineOfflineMatchingRECO(ref, &triggerObjects, &keys, dRMatch_));
+                    } 
+                  }
+                }
     }
 
     //std::cout << saveObj << std::endl;

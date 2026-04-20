@@ -42,12 +42,13 @@ def setTagsProbes(process, options):
     process.probeEle             = process.tagEle.clone()
     process.probeEle.filterNames = cms.vstring(options['TnPHLTProbeFilters'])
     process.probeEle.inputs      = cms.InputTag("goodElectrons")
-    process.probeEle.dR          = cms.double(999)
+    process.probeEle.dR          = cms.double(999)#与会跳过
 
     ################# PROBE ELECTRONs passHLT #######################
     process.probeElePassHLT        = process.tagEle.clone()
+    process.probeElePassHLT.dR     = cms.double(999)
     process.probeElePassHLT.inputs = cms.InputTag("probeEle")
-    process.probeElePassHLT.isAND  = cms.bool(False)
+    process.probeElePassHLT.isAND  = cms.bool(False)#或
 
     ################# PROBE Matched to L1 #######################
     if options['ApplyL1Matching']:
@@ -61,8 +62,10 @@ def setTagsProbes(process, options):
                                                   isolatedOnly = cms.bool(False)
       )
       process.probeEleL1matched               = process.probeEle.clone()
-      process.probeEleL1matched.inputs        = cms.InputTag("goodElectronProbesL1")
-      process.probeElePassHLTL1matched        = process.probeElePassHLT.clone()
+      process.probeEleL1matched.dR            = cms.double(999)
+      process.probeEleL1matched.inputs        = cms.InputTag("goodElectronProbesL1") #use AND
+      process.probeElePassHLTL1matched        = process.probeElePassHLT.clone()#或
+      process.probeElePassHLTL1matched.dR     = cms.double(999)
       process.probeElePassHLTL1matched.inputs = cms.InputTag("probeEleL1matched")
 
     for flag, filterNames in options['HLTFILTERSTOMEASURE'].items():
@@ -204,7 +207,7 @@ def setSequences(process, options):
     process.init_sequence += process.hltLeg1DR
     process.init_sequence += process.hltLeg2DR
     process.init_sequence += process.hltSingleDR
-    process.init_sequence += process.HltDoubleLegDR
+    # process.init_sequence += process.HltDoubleLegDR
     ##############
 
     if options['addSUSY'] : process.init_sequence += process.susy_sequence
